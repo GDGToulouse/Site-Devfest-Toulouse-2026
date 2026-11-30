@@ -15,17 +15,17 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@better-auth/cimd": "1.7.15",
-    "@better-auth/mcp": "1.7.15",
-    "@better-auth/oauth-provider": "1.7.15",
+    "@better-auth/cimd": "1.7.27",
+    "@better-auth/mcp": "1.7.27",
+    "@better-auth/oauth-provider": "1.7.27",
     "@fastify/compress": "^8.3.1",
-    "@fastify/cors": "^11.4.0",
+    "@fastify/cors": "^11.4.3",
     "@fastify/helmet": "^13.2.0",
     "@fastify/multipart": "^9.0.0",
     "@fastify/rate-limit": "^10.3.0",
-    "@fastify/static": "^10.1.8",
-    "@fastify/swagger": "^9.9.3",
-    "@fastify/swagger-ui": "^6.1.2",
+    "@fastify/static": "^10.1.12",
+    "@fastify/swagger": "^9.9.5",
+    "@fastify/swagger-ui": "^6.1.5",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
     "@node-rs/argon2": "^2.2.2",
@@ -33,17 +33,17 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@prisma/config": "^7.10.1",
-    "better-auth": "^1.7.15",
+    "better-auth": "^1.7.27",
     "fastify": "^5.12.8",
-    "jose": "6.2.15",
+    "jose": "6.2.18",
     "node-cron": "^4.6.0",
-    "nodemailer": "^10.3.1",
+    "nodemailer": "^10.6.1",
     "pdf-lib": "1.17.1",
     "pg": "^8.23.1",
     "prisma": "^7.10.1",
     "qrcode": "1.5.4",
-    "read-excel-file": "9.3.14",
-    "sanitize-html": "^2.18.0",
+    "read-excel-file": "9.3.20",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.5",
     "zod": "4.6.7"
   },
@@ -58,7 +58,9 @@
     ],
     "overrides": {
       "hono": "^4.13.11",
-      "@hono/node-server": "1.19.11",
+      "@hono/node-server": "^1.19.18",
+      "minimatch@10": "^11.0.1",
+      "effect@3": "^3.22.1",
       "valibot": "^1.4.2",
       "fast-uri@3": "^3.1.9",
       "fast-uri@4": "^4.2.3",
@@ -68,22 +70,21 @@
     },
     "auditConfig": {
       "//": {
-        "GHSA-fc5q-39xc-vjpf": "picomatch ReDoS, no patched version yet. Only reached through vitest and vite, which better-auth lists as a peer dependency: test tooling, never loaded by the server, and no glob pattern ever comes from a visitor. Remove once picomatch ships a fix (2026-11-17).",
-        "GHSA-7589-6fvf-x4pw": "effect ReDoS in Schema.TemplateLiteral, fixed in 3.22.1, but @prisma/config pins effect 3.20.0 up to Prisma's latest release. It only reads prisma.config.ts for the CLI: no visitor input ever reaches an effect schema. Remove once Prisma ships effect >= 3.22.1 (2026-11-22)."
+        "GHSA-fc5q-39xc-vjpf": "picomatch ReDoS, no patched version yet. Only reached through vitest and vite, which better-auth lists as a peer dependency: test tooling, never loaded by the server, and no glob pattern ever comes from a visitor. Remove once picomatch ships a fix (2026-11-17)."
       },
-      "ignoreGhsas": ["GHSA-fc5q-39xc-vjpf", "GHSA-7589-6fvf-x4pw"]
+      "ignoreGhsas": ["GHSA-fc5q-39xc-vjpf"]
     }
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
-    "@types/qrcode": "1.5.5",
+    "@types/qrcode": "1.5.6",
     "@types/sanitize-html": "^2.16.2",
     "node-html-parser": "^8.0.2",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vite": "^8.1.6",
+    "vite": "^8.3.8",
     "vitest": "^4.1.2"
   }
 }
