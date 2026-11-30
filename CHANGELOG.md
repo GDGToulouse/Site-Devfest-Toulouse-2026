@@ -8,6 +8,20 @@ Chaque version correspond à une **mise en production** (tag `vX.Y.Z` + release 
 
 Une ligne par paragraphe et par puce, sans retour à la ligne forcé : la section d'une version est copiée telle quelle dans sa release GitHub, qui rend chaque saut de ligne.
 
+## [Non publié]
+
+_Changements mergés sur `dev` (beta), pas encore en production._
+
+Une version de maintenance : les dépendances sont mises à jour et les failles signalées par Dependabot sont corrigées, sans changement visible sur le site.
+
+> Aucune migration. Aucune nouvelle variable d'environnement.
+
+### Sécurité
+
+- **Next.js 16.4.6** : corrige les sept failles de sévérité moyenne publiées sur Next 16 jusqu'à 16.4.4.
+- **Dépendances indirectes corrigées** : `effect` 3.22 (ReDoS, sévérité haute, embarqué par la CLI Prisma), `minimatch` 11 et `@hono/node-server` 1.19.19.
+- **Mises à jour mineures** du backend (better-auth 1.7.27, nodemailer, plugins Fastify…) et du frontend (next-intl, Tailwind, zxing-wasm…). Le lecteur de codes-barres servi aux iPhone suit la nouvelle version de zxing-wasm.
+
 ## [1.17.0] - 2026-11-24
 
 L'accueil a de quoi montrer **dès le lendemain du DevFest** : en mode « Rendez-vous l'année prochaine », il remercie, affiche les chiffres clés de l'édition, renvoie vers ses conférences, ses speakers et les éditions précédentes, et annonce les replays jusqu'à ce que la moitié soient en ligne. L'import des adresses depuis Sessionize retrouve aussi un vrai bouton de choix du fichier.
