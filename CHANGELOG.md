@@ -19,7 +19,7 @@ Une version de maintenance : les dépendances sont mises à jour et les failles 
 ### Sécurité
 
 - **Next.js 16.4.6** : corrige les sept failles de sévérité moyenne publiées sur Next 16 jusqu'à 16.4.4.
-- **Dépendances indirectes corrigées** : `effect` 3.22 (ReDoS, sévérité haute, embarqué par la CLI Prisma), `minimatch` 11 et `@hono/node-server` 1.19.19.
+- **Dépendances indirectes corrigées** : `effect` 3.22 (ReDoS, sévérité haute, embarqué par la CLI Prisma), `minimatch` 11 et `@hono/node-server` 2.1 (transport du connecteur MCP).
 - **Mises à jour mineures** du backend (better-auth 1.7.27, nodemailer, plugins Fastify…) et du frontend (next-intl, Tailwind, zxing-wasm…). Le lecteur de codes-barres servi aux iPhone suit la nouvelle version de zxing-wasm.
 
 ## [1.17.0] - 2026-11-24
