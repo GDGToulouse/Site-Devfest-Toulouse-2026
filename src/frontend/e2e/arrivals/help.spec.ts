@@ -23,7 +23,8 @@ test.describe("help station", () => {
     expect(await help.evaluate(() => (window as unknown as { __e2ePrints: number }).__e2ePrints)).toBe(1);
     await help.emulateMedia({ media: "print" });
     await expect(help.locator(".print-only")).toContainText("Noa");
-    await expect(help.locator(".print-only")).toContainText("Testaide");
+    // The label follows the badge: last name in capitals (#843).
+    await expect(help.locator(".print-only")).toContainText("TESTAIDE");
     await expect(help.getByRole("heading", { name: "Cas particuliers", exact: true })).toBeHidden();
     const pdf = await help.pdf({ preferCSSPageSize: true });
     const mediaBox = /\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/.exec(pdf.toString("latin1"));
