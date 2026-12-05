@@ -138,22 +138,23 @@ export default async function TalkDetailPage({
         {/* When and where (#717): nothing until the talk is placed. */}
         <TalkSlot startsAt={talk.startsAt} endsAt={talk.endsAt} room={talk.room} simulcasts={talk.simulcasts} />
 
-        {/* Right under the title: the speaker's QR code lands here on a phone,
-            and the form has to be on screen without scrolling (#564). Renders
-            nothing before the event day. */}
-        <TalkFeedback slug={talk.slug} />
+        {/* While the audience can vote, the form sits right under the title: the
+            speaker's QR code lands here on a phone, and it has to be on screen
+            without scrolling (#564). Once voting is over, the results go below
+            the replay and the description (#887). */}
+        <TalkFeedback slug={talk.slug}>
+          {/* The replay once filmed. The facade keeps YouTube out of the page
+              until the visitor asks for it (#348). */}
+          {talk.videoUrl && (
+            <div className="mt-6">
+              <YouTubeFacade videoUrl={talk.videoUrl} title={talk.title} />
+            </div>
+          )}
 
-        {/* The replay once filmed. The facade keeps YouTube out of the page
-            until the visitor asks for it (#348). */}
-        {talk.videoUrl && (
-          <div className="mt-6">
-            <YouTubeFacade videoUrl={talk.videoUrl} title={talk.title} />
-          </div>
-        )}
-
-        {description && (
-          <p className="mt-6 whitespace-pre-line text-lg leading-relaxed text-noir">{description}</p>
-        )}
+          {description && (
+            <p className="mt-6 whitespace-pre-line text-lg leading-relaxed text-noir">{description}</p>
+          )}
+        </TalkFeedback>
 
         {/* Only once the session has an hour: before that there is nothing to
             put on a calendar (#443). */}
