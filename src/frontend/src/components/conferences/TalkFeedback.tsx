@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatEventDate, formatEventTime } from "@/lib/datetime";
 import { getFeedbackVoterId } from "@/lib/feedback-voter";
@@ -41,7 +41,11 @@ const LINK = "font-bold text-bleu underline";
 // session days away: a timer that long would only drift (#809).
 const MAX_OPENING_WAIT_MS = 12 * 60 * 60 * 1000;
 
-export default function TalkFeedback({ slug }: { slug: string }) {
+// The block takes the page's replay and description as children because its
+// place depends on the phase, known only here (#887): above them while the
+// audience can vote, below once voting is over and only the results remain.
+// The DOM order moves, not just the display, so a screen reader follows.
+export default function TalkFeedback({ slug, children }: { slug: string; children?: ReactNode }) {
   const t = useTranslations("feedback");
   const locale = useLocale();
   const [voterId, setVoterId] = useState<string | null>(null);
@@ -79,10 +83,10 @@ export default function TalkFeedback({ slug }: { slug: string }) {
     return () => clearTimeout(timer);
   }, [opensAt, voterId, load]);
 
-  if (!status || !voterId) return null;
+  if (!status || !voterId) return <>{children}</>;
   const votes = status.results?.votes ?? 0;
   // Over and nobody voted: the page stays as it was.
-  if (status.phase === "closed" && votes === 0) return null;
+  if (status.phase === "closed" && votes === 0) return <>{children}</>;
 
   function toggle(code: string) {
     setPicked((current) => (current.includes(code) ? current.filter((c) => c !== code) : [...current, code]));
@@ -130,8 +134,9 @@ export default function TalkFeedback({ slug }: { slug: string }) {
   const isUpcoming = status.phase === "upcoming";
   const canVote = status.phase === "open" && !status.hasVoted;
   const canWrite = status.phase === "open" && status.hasVoted && !status.hasMessage && !isMessageSent;
+  const isClosed = status.phase === "closed";
 
-  return (
+  const block = (
     <section aria-labelledby="talk-feedback-title" className="mt-8 rounded-2xl border border-gris/15 bg-blanc p-5 shadow-sm lg:p-6">
       {status.isTest && (
         <p className="mb-3 rounded-[12px] bg-jaune-clair px-3 py-2 text-sm font-bold text-noir">{t("testBanner")}</p>
@@ -261,5 +266,17 @@ export default function TalkFeedback({ slug }: { slug: string }) {
         })}
       </p>
     </section>
+  );
+
+  return isClosed ? (
+    <>
+      {children}
+      {block}
+    </>
+  ) : (
+    <>
+      {block}
+      {children}
+    </>
   );
 }

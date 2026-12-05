@@ -51,6 +51,18 @@ function renderBlock() {
   );
 }
 
+function renderWithContent() {
+  return render(
+    <NextIntlClientProvider locale="fr" messages={fr}>
+      <TalkFeedback slug="mon-talk">
+        <p>Le replay et la description</p>
+      </TalkFeedback>
+    </NextIntlClientProvider>,
+  );
+}
+
+const isBefore = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
 describe("TalkFeedback (#564)", () => {
   it("should show the form greyed out, with its opening time, before it opens (#809)", async () => {
     status = { phase: "upcoming", opensAt: "2026-11-19T09:35:00.000Z", hasVoted: false, hasMessage: false, results: null };
@@ -139,6 +151,29 @@ describe("TalkFeedback (#564)", () => {
 
     expect(await screen.findByRole("heading", { name: "Ce que le public en a pensé" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Envoyer mon avis" })).not.toBeInTheDocument();
+  });
+
+  it("should come before the page's content while the vote is open (#564)", async () => {
+    renderWithContent();
+
+    const block = await screen.findByRole("region", { name: "Votre avis sur cette session" });
+    expect(isBefore(block, screen.getByText("Le replay et la description"))).toBe(true);
+  });
+
+  it("should come after the page's content once voting is over (#887)", async () => {
+    status = { phase: "closed", hasVoted: false, hasMessage: false, results: results({ fun: 3 }, 5) };
+    renderWithContent();
+
+    const block = await screen.findByRole("region", { name: "Ce que le public en a pensé" });
+    expect(isBefore(screen.getByText("Le replay et la description"), block)).toBe(true);
+  });
+
+  it("should show the page's content alone when voting is over and nobody voted", async () => {
+    status = { phase: "closed", hasVoted: false, hasMessage: false, results: results({}, 0) };
+    renderWithContent();
+
+    expect(await screen.findByText("Le replay et la description")).toBeInTheDocument();
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
   });
 
   it("should warn that votes cast in test mode will be deleted (#566)", async () => {
