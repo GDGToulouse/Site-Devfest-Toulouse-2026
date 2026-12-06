@@ -6,9 +6,11 @@ import { getCurrentEdition, getEditionByYear } from "@/lib/api";
 import { parseEditionYear } from "@/lib/edition-year";
 import { getEditionTalkPage } from "@/lib/preview";
 import { localizedField } from "@/lib/i18n-helpers";
+import { markdownToText } from "@/lib/markdown";
 import { pageMetadata } from "@/lib/page-metadata";
 import { buildVideoJsonLd, canonicalLocaleFor, jsonLdScript } from "@/lib/seo";
 import Breadcrumb from "@/components/Breadcrumb";
+import MarkdownText from "@/components/MarkdownText";
 import SpeakerPhoto from "@/components/speakers/SpeakerPhoto";
 import YouTubeFacade from "@/components/YouTubeFacade";
 import { Link } from "@/i18n/navigation";
@@ -46,7 +48,7 @@ export async function generateMetadata({
   const path = `/editions/${year}/conferences/${slug}`;
   return {
     title: talk.title,
-    description: talk.description || talk.title,
+    description: markdownToText(talk.description) || talk.title,
     // Canonical on the talk's own language (#468) — see /conferences/[slug].
     ...(await pageMetadata(locale, path, {}, canonicalLocaleFor(talk.language))),
   };
@@ -143,11 +145,7 @@ export default async function EditionTalkDetailPage({
           </div>
         )}
 
-        {talk.description && (
-          <p className="mt-6 whitespace-pre-line text-lg leading-relaxed text-noir">
-            {talk.description}
-          </p>
-        )}
+        {talk.description && <MarkdownText text={talk.description} className="mt-6" />}
 
         {talk.speakers.length > 0 && (
           <section className="mt-12">

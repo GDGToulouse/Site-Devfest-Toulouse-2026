@@ -5,9 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCurrentEdition } from "@/lib/api";
 import { getTalkPage } from "@/lib/preview";
 import { localizedField } from "@/lib/i18n-helpers";
+import { markdownToText } from "@/lib/markdown";
 import { pageMetadata } from "@/lib/page-metadata";
 import { buildTalkEventJsonLd, buildVideoJsonLd, canonicalLocaleFor, isCompleteEvent, jsonLdScript } from "@/lib/seo";
 import Breadcrumb from "@/components/Breadcrumb";
+import MarkdownText from "@/components/MarkdownText";
 import AddToCalendar from "@/components/conferences/AddToCalendar";
 import FormatBadge from "@/components/conferences/FormatBadge";
 import TalkFeedback from "@/components/conferences/TalkFeedback";
@@ -39,7 +41,7 @@ export async function generateMetadata({
 
   // Title and abstract are not localized (#293) — the talk has one language.
   const title = talk.title;
-  const description = talk.description || title;
+  const description = markdownToText(talk.description) || title;
 
   return {
     title,
@@ -151,9 +153,7 @@ export default async function TalkDetailPage({
             </div>
           )}
 
-          {description && (
-            <p className="mt-6 whitespace-pre-line text-lg leading-relaxed text-noir">{description}</p>
-          )}
+          {description && <MarkdownText text={description} className="mt-6" />}
         </TalkFeedback>
 
         {/* Only once the session has an hour: before that there is nothing to
