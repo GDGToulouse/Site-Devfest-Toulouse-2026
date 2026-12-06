@@ -8,11 +8,9 @@ Chaque version correspond à une **mise en production** (tag `vX.Y.Z` + release 
 
 Une ligne par paragraphe et par puce, sans retour à la ligne forcé : la section d'une version est copiée telle quelle dans sa release GitHub, qui rend chaque saut de ligne.
 
-## [Non publié]
+## [1.18.0] - 2026-12-06
 
-_Changements mergés sur `dev` (beta), pas encore en production._
-
-Les pages des conférences se lisent mieux après l'événement : le **Markdown des descriptions et des bios est mis en forme**, et une fois le vote fermé, le **replay et la description passent avant les avis**. Les dépendances sont mises à jour et les failles signalées par Dependabot sont corrigées.
+Les pages des conférences se lisent mieux après l'événement : le **Markdown des descriptions et des bios est mis en forme**, et une fois le vote fermé, le **replay et la description passent avant les avis**. Les dépendances sont mises à jour et les onze failles signalées par Dependabot en novembre sont corrigées.
 
 > Aucune migration. Aucune nouvelle variable d'environnement.
 
