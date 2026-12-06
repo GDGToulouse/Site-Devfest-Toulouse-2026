@@ -6,7 +6,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSponsorPage } from "@/lib/preview";
 import { localizedField } from "@/lib/i18n-helpers";
 import { looksLikeHtml, htmlToText, markLinksSponsored, SPONSORED_LINK_REL } from "@/lib/html";
+import { markdownToText } from "@/lib/markdown";
 import Breadcrumb from "@/components/Breadcrumb";
+import MarkdownText from "@/components/MarkdownText";
 import { Link } from "@/i18n/navigation";
 import { absoluteUrl, jsonLdScript } from "@/lib/seo";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -29,7 +31,8 @@ export async function generateMetadata({
   if (!sponsor) return { title: "Sponsor not found" };
 
   // Meta / OG want plain text; the stored description may be rich HTML (#270).
-  const description = htmlToText(localizedField(sponsor, "description", locale)) || sponsor.name;
+  const stored = localizedField(sponsor, "description", locale);
+  const description = (looksLikeHtml(stored) ? htmlToText(stored) : markdownToText(stored)) || sponsor.name;
 
   return {
     title: sponsor.name,
@@ -113,7 +116,7 @@ export default async function SponsorDetailPage({
 
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_320px]">
           {/* Left: description. Rich-text HTML for new content (#270); older
-              plain-text descriptions keep their line breaks via pre-line. */}
+              plain-text descriptions are read as Markdown (#884). */}
           <div>
             {description ? (
               looksLikeHtml(description) ? (
@@ -122,7 +125,7 @@ export default async function SponsorDetailPage({
                   dangerouslySetInnerHTML={{ __html: markLinksSponsored(description) }}
                 />
               ) : (
-                <p className="text-lg leading-relaxed text-noir whitespace-pre-line">{description}</p>
+                <MarkdownText text={description} linkRel={SPONSORED_LINK_REL} />
               )
             ) : null}
           </div>

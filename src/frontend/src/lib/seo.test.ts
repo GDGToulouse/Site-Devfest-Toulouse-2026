@@ -131,6 +131,12 @@ describe("buildTalkEventJsonLd (#382)", () => {
     expect(isCompleteEvent(event!)).toBe(true);
   });
 
+  it("should give the words of a Markdown abstract, not its syntax (#884)", () => {
+    const event = buildTalkEventJsonLd({ ...talk, description: "## Plan\n\nAvec [Venom](https://example.com)" }, venue, "/x");
+
+    expect(event!.description).toBe("Plan Avec Venom");
+  });
+
   it("should emit nothing before the session is placed on the grid or the venue is known", () => {
     expect(buildTalkEventJsonLd({ ...talk, startsAt: null }, venue, "/x")).toBeNull();
     expect(buildTalkEventJsonLd(talk, { venueName: null, venueAddress: null }, "/x")).toBeNull();
