@@ -12,15 +12,23 @@ Une ligne par paragraphe et par puce, sans retour à la ligne forcé : la sectio
 
 _Changements mergés sur `dev` (beta), pas encore en production._
 
-Une version de maintenance : les dépendances sont mises à jour et les failles signalées par Dependabot sont corrigées, sans changement visible sur le site.
+Les pages des conférences se lisent mieux après l'événement : le **Markdown des descriptions et des bios est mis en forme**, et une fois le vote fermé, le **replay et la description passent avant les avis**. Les dépendances sont mises à jour et les failles signalées par Dependabot sont corrigées.
 
 > Aucune migration. Aucune nouvelle variable d'environnement.
+
+### Ajouté
+
+- **Markdown mis en forme** dans les descriptions de conférences et les bios des speakers : titres, listes, liens et blocs de code s'affichent comme tels, au lieu de leur syntaxe brute. Un texte simple garde ses retours à la ligne, le HTML reste affiché en texte, et les extraits des moteurs de recherche ne contiennent plus de syntaxe Markdown (#884).
+
+### Modifié
+
+- **Page d'une conférence après la clôture des avis** : le replay et la description passent avant les résultats du vote, qui restaient en haut de page (#887).
 
 ### Sécurité
 
 - **Next.js 16.4.6** : corrige les sept failles de sévérité moyenne publiées sur Next 16 jusqu'à 16.4.4.
-- **Dépendances indirectes corrigées** : `effect` 3.22 (ReDoS, sévérité haute, embarqué par la CLI Prisma), `minimatch` 11 et `@hono/node-server` 2.1 (transport du connecteur MCP).
-- **Mises à jour mineures** du backend (better-auth 1.7.27, nodemailer, plugins Fastify…) et du frontend (next-intl, Tailwind, zxing-wasm…). Le lecteur de codes-barres servi aux iPhone suit la nouvelle version de zxing-wasm.
+- **Dépendances indirectes corrigées** : `effect` 3.22 (ReDoS, sévérité haute, embarqué par la CLI Prisma), `cross-spawn` 7.1 (sévérité critique, sous Windows seulement), `minimatch` 11 et `@hono/node-server` 2.1 (transport du connecteur MCP).
+- **Mises à jour mineures** du backend (better-auth 1.7.29, nodemailer, plugins Fastify…) et du frontend (next-intl, Tailwind, zxing-wasm…). Le lecteur de codes-barres servi aux iPhone suit la nouvelle version de zxing-wasm.
 
 ## [1.17.0] - 2026-11-24
 

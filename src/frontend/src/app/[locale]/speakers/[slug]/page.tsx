@@ -5,7 +5,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCurrentEdition } from "@/lib/api";
 import { getSpeakerPage } from "@/lib/preview";
 import { localizedField } from "@/lib/i18n-helpers";
+import { markdownToText } from "@/lib/markdown";
 import Breadcrumb from "@/components/Breadcrumb";
+import MarkdownText from "@/components/MarkdownText";
 import SpeakerPhoto from "@/components/speakers/SpeakerPhoto";
 import { Link } from "@/i18n/navigation";
 import { absoluteUrl, jsonLdScript } from "@/lib/seo";
@@ -28,7 +30,7 @@ export async function generateMetadata({
 
   if (!speaker) return { title: "Speaker not found" };
 
-  const description = localizedField(speaker, "bio", locale) || speaker.name;
+  const description = markdownToText(localizedField(speaker, "bio", locale)) || speaker.name;
 
   return {
     title: speaker.name,
@@ -124,9 +126,7 @@ export default async function SpeakerDetailPage({
           </div>
         </div>
 
-        {bio && (
-          <p className="mt-8 whitespace-pre-line text-lg leading-relaxed text-noir">{bio}</p>
-        )}
+        {bio && <MarkdownText text={bio} className="mt-8" />}
 
         {/* One section per edition, newest first (#352). A year the person took
             part in shows even with no published session — 19 people are in that

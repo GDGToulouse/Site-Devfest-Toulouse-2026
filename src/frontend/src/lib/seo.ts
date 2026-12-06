@@ -1,3 +1,4 @@
+import { markdownToText } from "./markdown";
 import { extractYouTubeId } from "./youtube";
 
 const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
@@ -101,7 +102,7 @@ export function buildTalkEventJsonLd(
     "@context": "https://schema.org",
     "@type": "Event",
     name: talk.title,
-    description: talk.description || talk.title,
+    description: markdownToText(talk.description) || talk.title,
     url: absoluteUrl(path),
     image: absoluteUrl(`${path}/opengraph-image`),
     startDate: talk.startsAt,
@@ -146,7 +147,7 @@ export function buildVideoJsonLd(
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: talk.title,
-    description: talk.description || talk.title,
+    description: markdownToText(talk.description) || talk.title,
     thumbnailUrl: [`https://i.ytimg.com/vi/${id}/hqdefault.jpg`],
     uploadDate,
     embedUrl: `https://www.youtube.com/embed/${id}`,
