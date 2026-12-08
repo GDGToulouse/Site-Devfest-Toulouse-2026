@@ -134,7 +134,7 @@ services:
   # old name: Coolify binds dev-j's mail domain to it, and SMTP_HOST points at
   # it. Pinned by digest, bumped by Dependabot.
   mailhog:
-    image: axllent/mailpit:v1.33.0@sha256:9b3a463be15354c0f0eba91697d80e3e0d8a5623ef0e627cacc836bc17fd5231
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
     container_name: devfest-${ENV_NAME:-local}-mailhog
     # Its UI and API are public behind Traefik and hold every e-mail the
     # environment sends, sign-in links included: HTTP auth is mandatory here
