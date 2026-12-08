@@ -8,9 +8,7 @@ Chaque version correspond à une **mise en production** (tag `vX.Y.Z` + release 
 
 Une ligne par paragraphe et par puce, sans retour à la ligne forcé : la section d'une version est copiée telle quelle dans sa release GitHub, qui rend chaque saut de ligne.
 
-## [Non publié]
-
-_Changements mergés sur `dev` (beta), pas encore en production._
+## [1.18.1] - 2026-12-08
 
 Une version de maintenance, sans changement visible sur le site : les dernières failles connues des dépendances sont corrigées.
 
