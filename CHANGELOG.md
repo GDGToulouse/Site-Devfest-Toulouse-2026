@@ -8,6 +8,17 @@ Chaque version correspond à une **mise en production** (tag `vX.Y.Z` + release 
 
 Une ligne par paragraphe et par puce, sans retour à la ligne forcé : la section d'une version est copiée telle quelle dans sa release GitHub, qui rend chaque saut de ligne.
 
+## [1.18.1] - 2026-12-08
+
+Une version de maintenance, sans changement visible sur le site : les dernières failles connues des dépendances sont corrigées.
+
+> Aucune migration. Aucune nouvelle variable d'environnement.
+
+### Sécurité
+
+- **Dépendances corrigées** : `minimatch` 11.0.12 (sévérité faible, les deux applications) et `ws` 8.23 (sévérité haute, outillage de test seulement, absent de la production).
+- **Mises à jour** : image Node 22 des deux applications, `sharp` 0.35.6 pour le traitement des images, Mailpit 1.34 pour les environnements de développement.
+
 ## [1.18.0] - 2026-12-06
 
 Les pages des conférences se lisent mieux après l'événement : le **Markdown des descriptions et des bios est mis en forme**, et une fois le vote fermé, le **replay et la description passent avant les avis**. Les dépendances sont mises à jour et les onze failles signalées par Dependabot en novembre sont corrigées.

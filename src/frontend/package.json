@@ -1,6 +1,6 @@
 {
   "name": "devfest-toulouse-frontend",
-  "version": "1.18.0",
+  "version": "1.18.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -44,9 +44,6 @@
     "onlyBuiltDependencies": [
       "@next/swc-linux-x64-musl"
     ],
-    "overrides": {
-      "minimatch@10": "^11.0.1"
-    },
     "auditConfig": {
       "//": {
         "GHSA-fc5q-39xc-vjpf": "picomatch ReDoS, no patched version yet. Only reached through @parcel/watcher, next-intl's file watcher for message files in development; no glob pattern ever comes from a visitor. Remove once picomatch ships a fix (2026-11-17)."
